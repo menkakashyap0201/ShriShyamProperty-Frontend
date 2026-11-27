@@ -1,0 +1,417 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f7f9;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* never let a grid/flex child force the page wider than the phone screen */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: #0f1a2e;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+::selection {
+  background: #0b3b73;
+  color: white;
+}
+
+/* ---------- Scroll reveal (left / right / top / bottom / zoom) ---------- */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+  will-change: transform, opacity;
+}
+.reveal[data-dir="left"] {
+  transform: translateX(-80px);
+}
+.reveal[data-dir="right"] {
+  transform: translateX(80px);
+}
+.reveal[data-dir="up"] {
+  transform: translateY(70px);
+}
+.reveal[data-dir="down"] {
+  transform: translateY(-70px);
+}
+.reveal[data-dir="zoom"] {
+  transform: scale(0.88);
+  filter: blur(6px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Phones: reveal only moves UP/DOWN (never sideways) so nothing is ever clipped or pushed off-screen */
+@media (max-width: 767px) {
+  .reveal[data-dir="left"],
+  .reveal[data-dir="right"],
+  .reveal[data-dir="up"] {
+    transform: translateY(36px);
+  }
+  .reveal[data-dir="down"] {
+    transform: translateY(-36px);
+  }
+}
+
+/* Visible state — written LAST with higher specificity so it always wins over every data-dir rule above */
+.reveal[data-dir].is-visible,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Entrance keyframes ---------- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shineLoop {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+.page-in {
+  animation: pageIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-left {
+  animation: slideFromLeft 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-right {
+  animation: slideFromRight 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-top {
+  animation: slideFromTop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-bottom {
+  animation: slideFromBottom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pop-in {
+  animation: fadeScale 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .page-in,
+  .hero-left,
+  .hero-right,
+  .hero-top,
+  .hero-bottom,
+  .pop-in {
+    animation: none;
+  }
+  .animate-float,
+  .animate-float-slow,
+  .animate-blob,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  .glass {
+    @apply border border-white/70 bg-white/80 backdrop-blur-xl;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-primary-600 active:scale-95;
+  }
+  .btn-gradient {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-mist-200 bg-white px-6 py-3.5 text-sm font-semibold text-ink shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary active:scale-95;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-bold text-primary shadow-soft transition duration-300 hover:-translate-y-1 active:scale-95;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full bg-mist-100 px-5 py-2 text-xs font-semibold text-ink-soft transition duration-300 hover:bg-primary-100;
+  }
+  .pill-active {
+    @apply !bg-primary text-white shadow-glow hover:!bg-primary;
+  }
+  .section-pad {
+    @apply px-5 py-16 sm:px-8 md:py-24 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary;
+  }
+  .input {
+    @apply w-full rounded-xl border border-mist-200 bg-mist-50 px-5 py-3.5 text-sm text-ink outline-none transition placeholder:text-ink-muted focus:border-primary focus:bg-white focus:shadow-card;
+  }
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .h-section {
+    @apply text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.6rem];
+  }
+}
+
+/* shine sweep on primary buttons */
+.btn-primary::after,
+.btn-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: shineLoop 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* subtle dotted pattern for banners */
+.dots {
+  background-image: radial-gradient(rgba(11, 59, 115, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+/* ================= Phone / tablet / all-device helpers ================= */
+
+/* Header respects the notch / status bar (iPhone, Android punch-hole) */
+.safe-top {
+  padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  padding-bottom: 0.75rem;
+}
+@media (min-width: 640px) {
+  .safe-top {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 1rem;
+  }
+}
+.safe-top.is-scrolled {
+  padding-top: calc(0.625rem + env(safe-area-inset-top, 0px));
+  padding-bottom: 0.625rem;
+}
+
+/* Mobile menu drawer sits right under the header and never runs off-screen */
+.mobile-drawer {
+  top: calc(env(safe-area-inset-top, 0px) + 76px);
+  max-height: calc(100vh - env(safe-area-inset-top, 0px) - 92px);
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 92px);
+  overscroll-behavior: contain;
+}
+
+/* iOS Safari zooms the page when an input is smaller than 16px — stop that on phones */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* keep content clear of the sticky bottom bar + home-indicator on phones */
+@media (max-width: 767px) {
+  .pb-mobile-bar {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* bottom bar + scroll progress */
+.bottom-safe {
+  padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+}
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+/* bigger, easier text on large TVs / 4K, comfortable line-length everywhere */
+@media (min-width: 1800px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* small phones (≤ 359px, e.g. Galaxy Fold / old iPhone SE) */
+@media (max-width: 359px) {
+  .section-pad {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .btn-primary,
+  .btn-gradient,
+  .btn-ghost,
+  .btn-white {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* phones held sideways — don't let the fixed header + hero eat the whole screen */
+@media (max-height: 480px) and (orientation: landscape) {
+  .safe-top {
+    padding-top: calc(0.4rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.4rem;
+  }
+  .mobile-drawer {
+    top: calc(env(safe-area-inset-top, 0px) + 64px);
+    max-height: calc(100dvh - 76px);
+  }
+}
+
+/* nicer focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid #2e7bd6;
+  outline-offset: 2px;
+}
+
+/* extra eye-candy: soft animated gradient line on cards */
+.gradient-ring {
+  position: relative;
+}
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #0b3b73, #2e8bff, #2e9e5b, #0b3b73);
+  background-size: 300% 300%;
+  animation: gradientShift 6s ease infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-ring::before {
+    animation: none;
+  }
+}
